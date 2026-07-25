@@ -1,20 +1,21 @@
-import express from 'express';
-import cors from 'cors';
-import dotenv from 'dotenv';
-import mongoose from 'mongoose';
-import Groq from 'groq-sdk'; 
+const express = require('express');
+const cors = require('cors');
+const dotenv = require('dotenv');
+const mongoose = require('mongoose');
+const Groq = require('groq-sdk');
 
 // 1. Load env variables immediately
 dotenv.config();
-const express = require('express');
-const cors = require('cors');
 
 const app = express();
+
+// Enable CORS for Vercel and all clients
 app.use(cors({
   origin: '*',
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
+
 app.use(express.json());
 
 // 2. Define Mongoose Schema and Model
@@ -68,7 +69,7 @@ Return ONLY a raw JSON object with the following structure (no surrounding text 
     const completion = await groq.chat.completions.create({
       messages: [{ role: 'user', content: prompt }],
       model: 'llama-3.3-70b-versatile',
-      response_format: { type: 'json_object' }, // Ensures 100% valid JSON output
+      response_format: { type: 'json_object' },
     });
 
     const responseText = completion.choices[0]?.message?.content;
