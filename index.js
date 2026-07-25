@@ -68,7 +68,7 @@ Return ONLY a raw JSON object with the following structure (no surrounding text 
 
     const completion = await groq.chat.completions.create({
       messages: [{ role: 'user', content: prompt }],
-      model: 'llama3-8b-8192',
+      model: 'llama-3.3-70b-versatile',
       response_format: { type: 'json_object' },
     });
 
