@@ -15,7 +15,7 @@ app.use(cors({
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
-app.options('*', cors());
+
 app.use(express.json());
 
 // 2. Define Mongoose Schema and Model
@@ -68,7 +68,7 @@ Return ONLY a raw JSON object with the following structure (no surrounding text 
 
     const completion = await groq.chat.completions.create({
       messages: [{ role: 'user', content: prompt }],
-      model: 'llama-3.3-70b-versatile',
+      model: 'llama3-8b-8192',
       response_format: { type: 'json_object' },
     });
 
@@ -88,7 +88,13 @@ Return ONLY a raw JSON object with the following structure (no surrounding text 
   } catch (error) {
     console.error('Error generating path with Groq:', error);
     return res.status(500).json({ error: 'Failed to generate study roadmap.' });
-  }
+  } catch (error) {
+    console.error('Error generating path with Groq:', error.message || error);
+    return res.status(500).json({ 
+    error: 'Failed to generate study roadmap.', 
+    details: error.message 
+  });
+}
 });
 
 // --- B. Get All Paths Route ---
