@@ -86,9 +86,6 @@ Return ONLY a raw JSON object with the following structure (no surrounding text 
     return res.json(savedPlan);
 
   } catch (error) {
-    console.error('Error generating path with Groq:', error);
-    return res.status(500).json({ error: 'Failed to generate study roadmap.' });
-  } catch (error) {
     console.error('Error generating path with Groq:', error.message || error);
     return res.status(500).json({ 
     error: 'Failed to generate study roadmap.', 
